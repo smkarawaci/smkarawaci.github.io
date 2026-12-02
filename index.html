@@ -237,6 +237,20 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 .akunpanel form{display:grid;gap:8px;margin:16px 0 8px}
 .akunpanel form .btn{justify-content:center}
 .akunpanel .baris{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
+/* Jadwal saya */
+.milikku{margin:0 0 22px;padding:16px 18px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(91,127,240,.16),rgba(139,108,246,.10))}
+.milikku h3{font-size:16px;margin-bottom:10px}
+.milikku ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.milikku li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--ink)}
+.milikku li button:hover{border-color:var(--blue-2)}
+.milikku .tgl{flex:none;width:48px;text-align:center;line-height:1.05}
+.milikku .tgl b{display:block;font-size:20px}
+.milikku .tgl small{font-size:12px;color:var(--muted)}
+.milikku .ket b{display:block;font-size:15px}
+.milikku .ket small{font-size:13px;color:var(--muted)}
+.milikku p{margin:0;color:var(--muted);font-size:14px}
+.rp.saya{border-color:rgba(139,108,246,.6);background:linear-gradient(135deg,rgba(91,127,240,.18),rgba(139,108,246,.14))}
+
 /* Verse */
 .ayat{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:18px 20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(91,127,240,.16),rgba(139,108,246,.10) 60%,rgba(56,189,248,.05))}
 .ayat .q{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(91,127,240,.16);color:var(--blue-2)}
@@ -440,22 +454,22 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   <div class="loginbox">
     <img class="mark logo" src="data:image/png;base64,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" alt="GMS">
     <h1>Service Ministry Karawaci</h1>
-    <p class="ket">Sign in to see the schedule, SOP and tools.</p>
+    <p class="ket">Sign in with your name and the team password.</p>
     <form id="formLogin" autocomplete="on">
-      <label for="isiUsername">Username</label>
-      <input class="isian" id="isiUsername" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      <label for="isiUsername">Your name</label>
+      <input class="isian" id="isiUsername" name="username" autocomplete="username" spellcheck="false" placeholder="As written in the schedule, e.g. Nic" required>
       <label for="isiPassword">Password</label>
       <input class="isian" id="isiPassword" name="password" type="password" autocomplete="current-password" required>
       <button class="btn besar" type="submit" id="tombolLogin">Sign in</button>
       <div class="pesan" id="pesanLogin" role="alert"></div>
     </form>
-    <p class="bantu">Forgot your password? Ask the Service Ministry coordinator.</p>
+    <p class="bantu">Name not found or forgot the password? Ask the Service Ministry coordinator.</p>
   </div>
 </section>
 <div class="akunpanel" id="akunPanel" hidden>
   <div class="box">
-    <h3>Sign out?</h3>
-    <div class="small">You will need the username and password to open the website again on this device.</div>
+    <h3 id="akunJudul">Sign out?</h3>
+    <div class="small">You will need your name and the team password to open the website again on this device.</div>
     <div class="baris"><button class="btn ghost" type="button" id="tutupAkun">Cancel</button><button class="btn primary" type="button" id="keluar">Sign out</button></div>
   </div>
 </div>
@@ -689,10 +703,29 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
         (berikut.tim ? '<span class="tagi">' + ikon('tim') + esc(berikut.tim) + '</span>' : '') +
         '<button class="btn white sm" type="button" data-lihat="' + esc(berikut.id) + '">View volunteers</button></div></article>';
 
+    html += kartuMilikku();
     html += kartuAyat();
     html += '<div id="isiJadwal"></div>';
     el.innerHTML = html;
     renderIsiJadwal();
+  }
+
+  function kartuMilikku() {
+    if (!saya || !saya.nama) return '';
+    const bulanIni = hariIni().substring(0, 7);
+    const punyaku = data.ibadah.filter(function (ib) {
+      return ib.tanggal.substring(0, 7) === bulanIni && ib.petugas.some(function (p) { return p.nama === saya.nama; });
+    });
+    const depan = saya.nama.split(' ')[0];
+    let html = '<section class="milikku"><h3>Hi ' + esc(depan) + ', your services this month</h3>';
+    if (!punyaku.length) return html + '<p>You have no services left this month.</p></section>';
+    html += '<ul>' + punyaku.map(function (ib) {
+      const d = keTanggal(ib.tanggal);
+      const posisi = ib.petugas.filter(function (p) { return p.nama === saya.nama; }).map(function (p) { return NAMA_ROLE[p.role] || p.role; }).join(', ');
+      return '<li><button type="button" data-lihat="' + esc(ib.id) + '"><span class="tgl"><b>' + d.getDate() + '</b><small>' + HARI[d.getDay()].substring(0, 3) + '</small></span>' +
+        '<span class="ket"><b>' + esc(ib.ibadah) + ', ' + esc(ib.waktu) + '</b><small>' + esc(posisi) + '</small></span></button></li>';
+    }).join('') + '</ul></section>';
+    return html;
   }
 
   // Ayat berganti setiap minggu (mulai Senin)
@@ -780,7 +813,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
         } else if (p.jenis === 'rangkap') {
           isi += '<div class="rp"><span class="av x">–</span><div><b>' + esc(labelCatatan(p.catatan)) + '</b><small>' + esc(role) + '</small></div></div>';
         } else {
-          isi += '<div class="rp">' + avatar(p.nama) + '<div><b>' + esc(p.nama) + '</b><small>' + esc(role) + '</small></div></div>';
+          isi += '<div class="rp' + (saya && p.nama === saya.nama ? ' saya' : '') + '">' + avatar(p.nama) + '<div><b>' + esc(p.nama) + '</b><small>' + esc(role) + '</small></div></div>';
         }
       });
     });
@@ -1205,6 +1238,8 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   renderTabs();
   const URL_API = 'https://script.google.com/macros/s/AKfycbwAZce1Z-BGqcXxuDrlYYxtjY89wuZvfzLZYfmeqKy-tCJFNma1BThAGpd7KFk280OsJw/exec';
   function token() { try { return localStorage.getItem('sm_token'); } catch (e) { return null; } }
+  let saya = null;
+  try { saya = JSON.parse(localStorage.getItem('sm_saya') || 'null'); } catch (e) {}
   function kirim(isi) {
     return fetch(URL_API, { method: 'POST', body: JSON.stringify(isi) }).then(function (res) { return res.json(); });
   }
@@ -1230,12 +1265,20 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     setTimeout(function () { document.getElementById('isiUsername').focus(); }, 50);
   }
   function tampilAkun() {
-    document.getElementById('akunBtn').hidden = !token();
+    const tombol = document.getElementById('akunBtn');
+    tombol.hidden = !token();
+    if (saya && saya.nama) {
+      tombol.classList.remove('keluarbtn');
+      tombol.innerHTML = avatar(saya.nama) + '<span>Hi, ' + esc(saya.nama.split(' ')[0]) + '</span>';
+      tombol.setAttribute('aria-label', 'Account');
+      document.getElementById('akunJudul').textContent = 'Signed in as ' + saya.nama;
+    }
   }
   function keluar(pesan) {
     const t = token();
     if (t) kirim({ aksi: 'logout', token: t }).catch(function () {});
     try { ['sm_token', 'sm_saya', 'sm_data'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
+    saya = null;
     document.getElementById('akunPanel').hidden = true;
     tampilAkun();
     tampilLogin(pesan);
@@ -1249,7 +1292,11 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     kirim({ aksi: 'login', username: document.getElementById('isiUsername').value, password: document.getElementById('isiPassword').value })
       .then(function (hasil) {
         if (hasil.error) { pesan.textContent = hasil.error; return; }
-        try { localStorage.setItem('sm_token', hasil.token); } catch (e2) {}
+        saya = { nama: hasil.nama };
+        try {
+          localStorage.setItem('sm_token', hasil.token);
+          localStorage.setItem('sm_saya', JSON.stringify(saya));
+        } catch (e2) {}
         document.getElementById('isiPassword').value = '';
         document.body.classList.remove('kunci');
         tampilAkun();
@@ -1274,7 +1321,11 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       .then(function (hasil) {
         if (hasil.error === 'login') { keluar('Your session has ended. Please sign in again.'); return; }
         if (hasil.error) throw new Error(hasil.error);
-        try { localStorage.setItem('sm_data', JSON.stringify(hasil.isi)); } catch (e) {}
+        if (hasil.saya && hasil.saya.nama) saya = hasil.saya;
+        try {
+          localStorage.setItem('sm_data', JSON.stringify(hasil.isi));
+          localStorage.setItem('sm_saya', JSON.stringify(saya));
+        } catch (e) {}
         tampilAkun();
         pakaiData(hasil.isi);
       })
