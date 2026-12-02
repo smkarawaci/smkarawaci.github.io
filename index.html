@@ -252,6 +252,48 @@ mark{background:rgba(156,182,255,.3);color:#fff;border-radius:4px;padding:0 2px}
 .tile.aktif span.small{color:rgba(255,255,255,.8)}
 .tile.aktif .ti{background:#fff;color:var(--blue)}
 .box{background:var(--s1);border:1px solid var(--line);border-radius:28px;padding:22px}
+/* Header berwarna untuk SOP & Tools */
+.panelhero{position:relative;overflow:hidden;border-radius:26px;padding:22px 22px 20px;margin:4px 0 16px;color:#fff;
+  background:radial-gradient(60% 90% at 100% 0%,rgba(255,255,255,.20),transparent 60%),radial-gradient(50% 80% at 0% 100%,rgba(56,189,248,.35),transparent 60%),var(--grad);
+  box-shadow:0 24px 50px -28px rgba(124,108,246,.8)}
+.panelhero::after{content:"";position:absolute;right:-50px;bottom:-70px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.09)}
+.panelhero h2{position:relative;font-size:clamp(24px,4.5vw,32px);line-height:1.05;letter-spacing:-.02em}
+.panelhero .sub{position:relative;margin-top:4px;font-size:14px;color:rgba(255,255,255,.82)}
+.panelhero .chips{position:relative;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hchip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:8px 12px;font-size:14px;line-height:1.25}
+.hchip .ico{width:18px;height:18px;flex:none;opacity:.9}
+.hchip small{display:block;font-size:12px;color:rgba(255,255,255,.75)}
+.hchip b{font-weight:700}
+.hchip.tbd b{color:#ffe1ad}
+.hchip .av{width:26px;height:26px;font-size:10px;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+button.hchip{color:#fff;cursor:zoom-in}
+
+/* Langkah SOP */
+.steps2{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.step2{position:relative;display:grid;grid-template-columns:44px 1fr;gap:12px;animation:muncul .35s ease both}
+.step2::before{content:"";position:absolute;left:21px;top:46px;bottom:-12px;width:2px;background:linear-gradient(rgba(139,108,246,.45),rgba(91,127,240,.08))}
+.step2:last-child::before{display:none}
+.step2 .nomor{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;background:var(--grad);box-shadow:0 10px 20px -12px var(--glow)}
+.step2 .kartu{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:14px 16px}
+.step2 h4{font-size:16px;line-height:1.3;margin:0 0 6px}
+.step2 .isi p{margin:0 0 6px;color:#cdd5ea;font-size:15px}
+.step2 .isi p:last-child{margin-bottom:0}
+.poin{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
+.poin li{position:relative;padding-left:18px;color:#cdd5ea;font-size:15px;line-height:1.5}
+.poin li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--grad)}
+.khusus{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;color:#ffe1ad;background:rgba(255,200,120,.12);border:1px solid rgba(255,200,120,.25);vertical-align:2px}
+.lampiran{display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:var(--blue-2);font-weight:600;font-size:14px;text-decoration:none}
+
+/* Barang Tools */
+.igrid{list-style:none;margin:0;padding:0;display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.icard{position:relative;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;animation:muncul .35s ease both}
+.icard .atas{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.icard b{font-size:15px;line-height:1.3}
+.icard .n{font-size:13px;color:var(--muted);line-height:1.45}
+.icard .jml{flex:none;min-width:40px;height:40px;padding:0 10px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;background:var(--grad);font-variant-numeric:tabular-nums}
+.icard .jml.kosong{background:var(--s3);color:var(--dim);font-size:15px}
+.icard .gambar{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;overflow:hidden;border:0;padding:0;background:var(--s3);cursor:zoom-in}
+.icard .gambar img{width:100%;height:100%;object-fit:cover;display:block}
 .boxhead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .bi{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(145deg,#9cb6ff,var(--blue));box-shadow:0 10px 22px -12px var(--glow)}
 .bi .ico{width:24px;height:24px}
@@ -829,6 +871,25 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       .sort(function (a, b) { return a.kategori === b.kategori ? a.urutan - b.urutan : 0; });
   }
 
+  // Baris yang diawali "- " ditampilkan sebagai poin, sisanya paragraf biasa
+  function rapikanIsi(teks) {
+    let hasil = '';
+    let poin = [];
+    function tutupPoin() {
+      if (poin.length) hasil += '<ul class="poin">' + poin.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+      poin = [];
+    }
+    String(teks || '').split('\n').forEach(function (baris) {
+      baris = baris.trim();
+      if (!baris) return;
+      if (/^[-•*]\s+/.test(baris)) { poin.push(baris.replace(/^[-•*]\s+/, '')); return; }
+      tutupPoin();
+      hasil += '<p>' + esc(baris) + '</p>';
+    });
+    tutupPoin();
+    return hasil;
+  }
+
   function renderSOP() {
     const el = document.getElementById('tab-sop');
     const roles = roleDenganSOP();
@@ -842,15 +903,30 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     }).join('') + '</div><button type="button" class="sl-btn kanan" data-slide="1" aria-label="Scroll right">' + ikon('kanan') + '</button></div>';
 
     const langkah = langkahSOP(sopRole);
-    html += '<section class="box"><div class="boxhead">' +
-      '<div><h2>' + esc(NAMA_ROLE[sopRole] || sopRole) + '</h2><span class="small">' + langkah.length + ' steps, in service order</span></div></div>' +
-      '<ol class="steps">' + langkah.map(function (s, n) {
-        const khusus = String(s.role).split(',').length === 1 && s.kategori.indexOf('&') !== -1;
-        const link = linkAman(s.link);
-        return '<li class="step" id="langkah-' + n + '"><span class="num">' + (n + 1) + '</span><div><h4>' + esc(s.judul) +
-          (khusus ? '<span class="only">Only ' + esc(sopRole) + '</span>' : '') + '</h4><p>' + esc(s.isi) + '</p>' +
-          (link ? '<p><a href="' + esc(link) + '" target="_blank" rel="noopener" style="color:var(--blue-2)">Open attachment</a></p>' : '') + '</div></li>';
-      }).join('') + '</ol></section>';
+    const namaPosisi = NAMA_ROLE[sopRole] || sopRole;
+
+    // Siapa yang bertugas berikutnya di posisi ini
+    let bertugas = '';
+    const ibadahBerikut = data.ibadah.filter(function (ib) {
+      return ib.petugas.some(function (p) { return p.role === sopRole && p.nama; });
+    })[0];
+    if (ibadahBerikut) {
+      const d = keTanggal(ibadahBerikut.tanggal);
+      const orang = ibadahBerikut.petugas.filter(function (p) { return p.role === sopRole && p.nama; });
+      bertugas = '<span class="hchip">' + avatar(orang[0].nama) + '<span><small>Next on duty, ' + HARI[d.getDay()].substring(0, 3) + ' ' + d.getDate() + ' ' + BULAN[d.getMonth()] + '</small><b>' +
+        esc(orang.map(function (p) { return p.nama; }).join(', ')) + '</b></span></span>';
+    }
+    html += '<section class="panelhero"><h2>' + esc(namaPosisi) + '</h2><div class="sub">' + langkah.length + ' steps, in service order</div>' +
+      (bertugas ? '<div class="chips">' + bertugas + '</div>' : '') + '</section>';
+
+    html += '<ol class="steps2">' + langkah.map(function (s, n) {
+      const khusus = String(s.role).split(',').length === 1 && s.kategori.indexOf('&') !== -1;
+      const link = linkAman(s.link);
+      return '<li class="step2" id="langkah-' + n + '" style="animation-delay:' + Math.min(n * 40, 400) + 'ms"><span class="nomor">' + (n + 1) + '</span>' +
+        '<div class="kartu"><h4>' + esc(s.judul) + (khusus ? '<span class="khusus">Only ' + esc(namaPosisi) + '</span>' : '') + '</h4>' +
+        '<div class="isi">' + rapikanIsi(s.isi) + '</div>' +
+        (link ? '<a class="lampiran" href="' + esc(link) + '" target="_blank" rel="noopener">' + ikon('buku') + 'Open attachment</a>' : '') + '</div></li>';
+    }).join('') + '</ol>';
     el.innerHTML = html;
     siapkanSlider(el);
   }
@@ -871,19 +947,21 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     // Hanya grup yang dipilih yang ditampilkan
     const g = data.tools[grupDipilih];
     const i = grupDipilih;
-    html += '<section class="box tool-panel" id="grup-' + i + '"><div class="boxhead">' +
-      '<div><h2>' + esc(g.grup) + '</h2><span class="small">' + g.items.length + (g.items.length === 1 ? ' item' : ' items') + '</span></div></div>' +
-      '<div class="tmeta"><div><small>Stored at</small>' + (g.lokasi ? esc(g.lokasi) : '<span class="tbd">TBD</span>') +
-        (linkFoto(g.fotoLokasi) ? '<button type="button" class="lokfoto" data-foto="' + esc(linkFoto(g.fotoLokasi, 1200)) + '" data-ket="' + esc(g.grup + ' · ' + (g.lokasi || 'Storage')) + '"><img loading="lazy" src="' + esc(linkFoto(g.fotoLokasi)) + '" alt="Storage location"></button>' : '') + '</div>' +
-      '<div><small>After service</small>' + (g.setelah ? esc(g.setelah) : '<span class="tbd">TBD</span>') + '</div></div>' +
-      '<ul class="items">' + g.items.map(function (it, ii) {
-        const ada = it.jumlah !== '' && it.jumlah !== null && it.jumlah !== undefined;
-        const foto = linkFoto(it.foto);
-        return '<li class="item' + (foto ? ' ada-foto' : '') + '" id="item-' + i + '-' + ii + '">' +
-          (foto ? '<button type="button" class="thumb" data-foto="' + esc(linkFoto(it.foto, 1200)) + '" data-ket="' + esc(it.nama) + '"><img loading="lazy" src="' + esc(foto) + '" alt=""></button>' : '') +
-          '<div><b>' + esc(it.nama) + '</b>' + (it.catatan ? '<span class="n">' + esc(it.catatan) + '</span>' : '') + '</div>' +
-          '<span class="qty' + (ada ? '' : ' none') + '">' + (ada ? esc(it.jumlah) : '–') + '</span></li>';
-      }).join('') + '</ul></section>';
+    const fotoLokasi = linkFoto(g.fotoLokasi);
+    html += '<section class="panelhero tool-panel" id="grup-' + i + '"><h2>' + esc(g.grup) + '</h2>' +
+      '<div class="sub">' + g.items.length + (g.items.length === 1 ? ' item' : ' items') + '</div><div class="chips">' +
+      '<span class="hchip' + (g.lokasi ? '' : ' tbd') + '">' + ikon('lokasi') + '<span><small>Stored at</small><b>' + (g.lokasi ? esc(g.lokasi) : 'TBD') + '</b></span></span>' +
+      '<span class="hchip' + (g.setelah ? '' : ' tbd') + '">' + ikon('ulang') + '<span><small>After service</small><b>' + (g.setelah ? esc(g.setelah) : 'TBD') + '</b></span></span>' +
+      (fotoLokasi ? '<button type="button" class="hchip" data-foto="' + esc(linkFoto(g.fotoLokasi, 1200)) + '" data-ket="' + esc(g.grup + ', ' + (g.lokasi || 'storage')) + '">' + ikon('foto') + '<span><small>Storage</small><b>View photo</b></span></button>' : '') +
+      '</div></section>';
+    html += '<ul class="igrid">' + g.items.map(function (it, ii) {
+      const ada = it.jumlah !== '' && it.jumlah !== null && it.jumlah !== undefined;
+      const foto = linkFoto(it.foto);
+      return '<li class="icard" id="item-' + i + '-' + ii + '" style="animation-delay:' + Math.min(ii * 40, 400) + 'ms">' +
+        (foto ? '<button type="button" class="gambar" data-foto="' + esc(linkFoto(it.foto, 1200)) + '" data-ket="' + esc(it.nama) + '"><img loading="lazy" src="' + esc(foto) + '" alt=""></button>' : '') +
+        '<div class="atas"><b>' + esc(it.nama) + '</b><span class="jml' + (ada ? '' : ' kosong') + '">' + (ada ? esc(it.jumlah) : '–') + '</span></div>' +
+        (it.catatan ? '<span class="n">' + esc(it.catatan) + '</span>' : '') + '</li>';
+    }).join('') + '</ul>';
     el.innerHTML = html;
     siapkanSlider(el);
   }
