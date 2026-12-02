@@ -227,6 +227,8 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 /* Akun */
 .akunbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--s1);color:var(--ink);border-radius:999px;padding:4px 12px 4px 4px;font-weight:600;font-size:14px;white-space:nowrap}
 .akunbtn .av{width:30px;height:30px;font-size:11px}
+.keluarbtn{padding:8px 14px;color:var(--muted)}
+.keluarbtn .ico{width:18px;height:18px}
 .akunpanel{position:fixed;inset:0;z-index:55;background:rgba(5,8,16,.7);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
 .akunpanel[hidden]{display:none}
 .akunpanel .box{width:100%;max-width:400px}
@@ -235,20 +237,6 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 .akunpanel form{display:grid;gap:8px;margin:16px 0 8px}
 .akunpanel form .btn{justify-content:center}
 .akunpanel .baris{display:flex;gap:8px;justify-content:space-between;margin-top:10px}
-/* Jadwal saya */
-.milikku{margin:0 0 22px;padding:16px 18px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(91,127,240,.16),rgba(139,108,246,.10))}
-.milikku h3{font-size:16px;margin-bottom:10px}
-.milikku ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.milikku li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--ink)}
-.milikku li button:hover{border-color:var(--blue-2)}
-.milikku .tgl{flex:none;width:48px;text-align:center;line-height:1.05}
-.milikku .tgl b{display:block;font-size:20px}
-.milikku .tgl small{font-size:12px;color:var(--muted)}
-.milikku .ket b{display:block;font-size:15px}
-.milikku .ket small{font-size:13px;color:var(--muted)}
-.milikku p{margin:0;color:var(--muted);font-size:14px}
-.rp.saya{border-color:rgba(139,108,246,.6);background:linear-gradient(135deg,rgba(91,127,240,.18),rgba(139,108,246,.14))}
-
 /* Verse */
 .ayat{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:18px 20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(91,127,240,.16),rgba(139,108,246,.10) 60%,rgba(56,189,248,.05))}
 .ayat .q{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(91,127,240,.16);color:var(--blue-2)}
@@ -428,6 +416,8 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   .box{padding:18px;border-radius:24px}
   .boxhead h2{font-size:19px}
   .tile{min-width:118px}
+  .keluarbtn{padding:0;width:40px;height:40px;justify-content:center}
+  .keluarbtn .teks{display:none}
   .cal{padding:10px;border-radius:22px}
   .cal-week,.cal-grid{gap:4px}
   .cal-week span{font-size:11px;padding-bottom:6px}
@@ -464,15 +454,9 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
 </section>
 <div class="akunpanel" id="akunPanel" hidden>
   <div class="box">
-    <h3 id="akunNama"></h3>
-    <div class="small" id="akunUser"></div>
-    <form id="formPassword">
-      <input class="isian" id="pwLama" type="password" autocomplete="current-password" placeholder="Current password" required>
-      <input class="isian" id="pwBaru" type="password" autocomplete="new-password" placeholder="New password (min. 6 characters)" minlength="6" required>
-      <button class="btn primary" type="submit">Change password</button>
-      <div class="pesan" id="pesanPassword" role="alert"></div>
-    </form>
-    <div class="baris"><button class="btn ghost" type="button" id="tutupAkun">Close</button><button class="btn" type="button" id="keluar">Sign out</button></div>
+    <h3>Sign out?</h3>
+    <div class="small">You will need the username and password to open the website again on this device.</div>
+    <div class="baris"><button class="btn ghost" type="button" id="tutupAkun">Cancel</button><button class="btn primary" type="button" id="keluar">Sign out</button></div>
   </div>
 </div>
 <header class="bar">
@@ -483,7 +467,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
         <h1>Service Ministry Karawaci</h1>
       </div>
     </div>
-    <button type="button" class="akunbtn" id="akunBtn" hidden></button>
+    <button type="button" class="akunbtn keluarbtn" id="akunBtn" aria-label="Sign out" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg><span class="teks">Sign out</span></button>
   </div>
   <div class="wrap" style="margin-top:16px">
     <div class="search" style="margin:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -705,30 +689,10 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
         (berikut.tim ? '<span class="tagi">' + ikon('tim') + esc(berikut.tim) + '</span>' : '') +
         '<button class="btn white sm" type="button" data-lihat="' + esc(berikut.id) + '">View volunteers</button></div></article>';
 
-    html += kartuMilikku();
     html += kartuAyat();
     html += '<div id="isiJadwal"></div>';
     el.innerHTML = html;
     renderIsiJadwal();
-  }
-
-  // Jadwal pelayanan milik volunteer yang sedang login (bulan ini)
-  function kartuMilikku() {
-    if (!saya || !saya.nama) return '';
-    const bulanIni = hariIni().substring(0, 7);
-    const punyaku = data.ibadah.filter(function (ib) {
-      return ib.tanggal.substring(0, 7) === bulanIni && ib.petugas.some(function (p) { return p.nama === saya.nama; });
-    });
-    const depan = saya.nama.split(' ')[0];
-    let html = '<section class="milikku"><h3>Hi ' + esc(depan) + ', your services this month</h3>';
-    if (!punyaku.length) return html + '<p>You have no services left this month.</p></section>';
-    html += '<ul>' + punyaku.map(function (ib) {
-      const d = keTanggal(ib.tanggal);
-      const posisi = ib.petugas.filter(function (p) { return p.nama === saya.nama; }).map(function (p) { return NAMA_ROLE[p.role] || p.role; }).join(', ');
-      return '<li><button type="button" data-lihat="' + esc(ib.id) + '"><span class="tgl"><b>' + d.getDate() + '</b><small>' + HARI[d.getDay()].substring(0, 3) + '</small></span>' +
-        '<span class="ket"><b>' + esc(ib.ibadah) + ', ' + esc(ib.waktu) + '</b><small>' + esc(posisi) + '</small></span></button></li>';
-    }).join('') + '</ul></section>';
-    return html;
   }
 
   // Ayat berganti setiap minggu (mulai Senin)
@@ -816,7 +780,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
         } else if (p.jenis === 'rangkap') {
           isi += '<div class="rp"><span class="av x">–</span><div><b>' + esc(labelCatatan(p.catatan)) + '</b><small>' + esc(role) + '</small></div></div>';
         } else {
-          isi += '<div class="rp' + (saya && p.nama === saya.nama ? ' saya' : '') + '">' + avatar(p.nama) + '<div><b>' + esc(p.nama) + '</b><small>' + esc(role) + '</small></div></div>';
+          isi += '<div class="rp">' + avatar(p.nama) + '<div><b>' + esc(p.nama) + '</b><small>' + esc(role) + '</small></div></div>';
         }
       });
     });
@@ -1240,8 +1204,6 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   document.getElementById('tab-jadwal').innerHTML = '<div class="sk sk-next"></div><div class="sk sk-cal"></div><div class="sk sk-row"></div><div class="sk sk-row"></div><p class="sk-note">Loading schedule…</p>';
   renderTabs();
   const URL_API = 'https://script.google.com/macros/s/AKfycbwAZce1Z-BGqcXxuDrlYYxtjY89wuZvfzLZYfmeqKy-tCJFNma1BThAGpd7KFk280OsJw/exec';
-  let saya = null;
-  try { saya = JSON.parse(localStorage.getItem('sm_saya') || 'null'); } catch (e) {}
   function token() { try { return localStorage.getItem('sm_token'); } catch (e) { return null; } }
   function kirim(isi) {
     return fetch(URL_API, { method: 'POST', body: JSON.stringify(isi) }).then(function (res) { return res.json(); });
@@ -1268,18 +1230,12 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     setTimeout(function () { document.getElementById('isiUsername').focus(); }, 50);
   }
   function tampilAkun() {
-    const tombol = document.getElementById('akunBtn');
-    if (!saya) { tombol.hidden = true; return; }
-    tombol.innerHTML = avatar(saya.nama || saya.username) + esc((saya.nama || saya.username).split(' ')[0]);
-    tombol.hidden = false;
-    document.getElementById('akunNama').textContent = saya.nama || saya.username;
-    document.getElementById('akunUser').textContent = 'Signed in as ' + saya.username;
+    document.getElementById('akunBtn').hidden = !token();
   }
   function keluar(pesan) {
     const t = token();
     if (t) kirim({ aksi: 'logout', token: t }).catch(function () {});
     try { ['sm_token', 'sm_saya', 'sm_data'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
-    saya = null;
     document.getElementById('akunPanel').hidden = true;
     tampilAkun();
     tampilLogin(pesan);
@@ -1293,11 +1249,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     kirim({ aksi: 'login', username: document.getElementById('isiUsername').value, password: document.getElementById('isiPassword').value })
       .then(function (hasil) {
         if (hasil.error) { pesan.textContent = hasil.error; return; }
-        try {
-          localStorage.setItem('sm_token', hasil.token);
-          localStorage.setItem('sm_saya', JSON.stringify({ nama: hasil.nama, username: hasil.username }));
-        } catch (e2) {}
-        saya = { nama: hasil.nama, username: hasil.username };
+        try { localStorage.setItem('sm_token', hasil.token); } catch (e2) {}
         document.getElementById('isiPassword').value = '';
         document.body.classList.remove('kunci');
         tampilAkun();
@@ -1309,25 +1261,11 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   });
 
   document.getElementById('akunBtn').addEventListener('click', function () {
-    document.getElementById('pesanPassword').textContent = '';
     document.getElementById('akunPanel').hidden = false;
   });
   document.getElementById('tutupAkun').addEventListener('click', function () { document.getElementById('akunPanel').hidden = true; });
   document.getElementById('akunPanel').addEventListener('click', function (e) { if (e.target.id === 'akunPanel') e.currentTarget.hidden = true; });
   document.getElementById('keluar').addEventListener('click', function () { keluar('You have signed out.'); });
-  document.getElementById('formPassword').addEventListener('submit', function (e) {
-    e.preventDefault();
-    const pesan = document.getElementById('pesanPassword');
-    pesan.className = 'pesan'; pesan.textContent = 'Saving…';
-    kirim({ aksi: 'gantiPassword', token: token(), lama: document.getElementById('pwLama').value, baru: document.getElementById('pwBaru').value })
-      .then(function (hasil) {
-        if (hasil.error === 'login') { keluar('Please sign in again.'); return; }
-        if (hasil.error) { pesan.textContent = hasil.error; return; }
-        pesan.className = 'pesan ok'; pesan.textContent = 'Password changed.';
-        e.target.reset();
-      })
-      .catch(function () { pesan.textContent = 'Could not connect. Try again.'; });
-  });
 
   // ---------- AMBIL DATA ----------
   function muatData(permintaanAwal) {
@@ -1336,11 +1274,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       .then(function (hasil) {
         if (hasil.error === 'login') { keluar('Your session has ended. Please sign in again.'); return; }
         if (hasil.error) throw new Error(hasil.error);
-        saya = hasil.saya || saya;
-        try {
-          localStorage.setItem('sm_data', JSON.stringify(hasil.isi));
-          localStorage.setItem('sm_saya', JSON.stringify(saya));
-        } catch (e) {}
+        try { localStorage.setItem('sm_data', JSON.stringify(hasil.isi)); } catch (e) {}
         tampilAkun();
         pakaiData(hasil.isi);
       })
