@@ -1025,19 +1025,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     const langkah = langkahSOP(sopRole);
     const namaPosisi = NAMA_ROLE[sopRole] || sopRole;
 
-    // Siapa yang bertugas berikutnya di posisi ini
-    let bertugas = '';
-    const ibadahBerikut = data.ibadah.filter(function (ib) {
-      return ib.petugas.some(function (p) { return p.role === sopRole && p.nama; });
-    })[0];
-    if (ibadahBerikut) {
-      const d = keTanggal(ibadahBerikut.tanggal);
-      const orang = ibadahBerikut.petugas.filter(function (p) { return p.role === sopRole && p.nama; });
-      bertugas = '<span class="hchip">' + avatar(orang[0].nama) + '<span><small>Next on duty, ' + HARI[d.getDay()].substring(0, 3) + ' ' + d.getDate() + ' ' + BULAN[d.getMonth()] + '</small><b>' +
-        esc(orang.map(function (p) { return p.nama; }).join(', ')) + '</b></span></span>';
-    }
-    html += '<section class="panelhero"><h2>' + esc(namaPosisi) + '</h2><div class="sub">' + langkah.length + ' steps, in service order</div>' +
-      (bertugas ? '<div class="chips">' + bertugas + '</div>' : '') + '</section>';
+    html += '<section class="panelhero"><h2>' + esc(namaPosisi) + '</h2><div class="sub">' + langkah.length + ' steps, in service order</div></section>';
 
     html += '<ol class="steps2">' + langkah.map(function (s, n) {
       const khusus = String(s.role).split(',').length === 1 && s.kategori.indexOf('&') !== -1;
@@ -1286,7 +1274,13 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       const punyaku = data.ibadah.filter(function (ib) {
         return ib.petugas.some(function (p) { return p.nama === saya.nama; });
       })[0];
-      if (punyaku) { pertama = punyaku; tanggalDipilih = punyaku.tanggal; }
+      if (punyaku) {
+        pertama = punyaku;
+        tanggalDipilih = punyaku.tanggal;
+        // SOP langsung membuka posisi dia di tugas terdekat
+        const tugas = punyaku.petugas.filter(function (p) { return p.nama === saya.nama; })[0];
+        if (tugas && roleDenganSOP().indexOf(tugas.role) !== -1) { sopRole = tugas.role; renderSOP(); }
+      }
     }
     if (pertama) { kartuTerbuka[pertama.id] = true; renderIsiJadwal(); }
   }
