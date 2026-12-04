@@ -253,6 +253,26 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 .milikku p{margin:0;color:var(--muted);font-size:14px}
 .rp.saya{border-color:rgba(139,108,246,.6);background:linear-gradient(135deg,rgba(91,127,240,.18),rgba(139,108,246,.14))}
 
+/* Personal extras */
+.milikku li{display:flex;gap:8px;align-items:stretch}
+.milikku li > button{flex:1;min-width:0}
+.milikku .kal{flex:none;width:48px;border-radius:16px;display:grid;place-items:center;background:var(--s1);border:1px solid var(--line);color:var(--blue-2)}
+.milikku .kal:hover{border-color:var(--blue-2)}
+.milikku .kal .ico{width:20px;height:20px}
+.kalbaris{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
+.kalbaris > span{font-size:13px;color:var(--muted)}
+.kalbaris .mini .ico{width:14px;height:14px;vertical-align:-2px}
+.milikku p.terimakasih{margin:-2px 0 12px;font-size:14px;color:#cdd5ea}
+.terimakasih b{color:#fff}
+.hariini{margin:-8px 0 22px;padding:16px 18px;border-radius:24px;border:1px solid rgba(139,108,246,.4);background:linear-gradient(135deg,rgba(91,127,240,.18),rgba(139,108,246,.12))}
+.hariini-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.hariini-head .btn{white-space:nowrap;flex:none}
+.hariini h3{font-size:16px}
+.hariini ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.hariini li button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:9px 12px;color:var(--ink);font-size:14px}
+.hariini li button:hover{border-color:var(--blue-2)}
+.hariini .no{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:var(--grad)}
+
 /* Verse */
 .ayat{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:18px 20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(91,127,240,.16),rgba(139,108,246,.10) 60%,rgba(56,189,248,.05))}
 .ayat .q{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(91,127,240,.16);color:var(--blue-2)}
@@ -697,6 +717,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     let berikut = data.ibadah[0];
     let judul = 'Next service';
     let posisiSaya = '';
+    let roleSaya = '';
     if (saya && saya.nama) {
       const punyaku = data.ibadah.filter(function (ib) {
         return ib.petugas.some(function (p) { return p.nama === saya.nama; });
@@ -704,13 +725,15 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       if (punyaku) {
         berikut = punyaku;
         judul = 'Your next service';
-        posisiSaya = punyaku.petugas.filter(function (p) { return p.nama === saya.nama; })
-          .map(function (p) { return NAMA_ROLE[p.role] || p.role; }).join(', ');
+        const tugasSaya = punyaku.petugas.filter(function (p) { return p.nama === saya.nama; });
+        posisiSaya = tugasSaya.map(function (p) { return NAMA_ROLE[p.role] || p.role; }).join(', ');
+        roleSaya = tugasSaya[0].role;
+        if (punyaku.tanggal === hariIni()) judul = 'Today you serve';
       }
     }
     const d = keTanggal(berikut.tanggal);
     let html = '<article class="next">' +
-      '<span class="pill"><span class="live"></span>' + judul + ' · ' + esc(sisaHari(berikut.tanggal)) + '</span>' +
+      '<span class="pill"><span class="live"></span>' + judul + (judul === 'Today you serve' ? '' : ' · ' + esc(sisaHari(berikut.tanggal))) + '</span>' +
       '<div class="next-row"><div class="dd"><span class="big">' + d.getDate() + '</span><div class="mo"><b>' + BULAN_PANJANG[d.getMonth()] + '</b><span>' + HARI[d.getDay()] + '</span></div></div>' +
       tumpukAvatar(namaPetugas(berikut), 5) + '</div>' +
       '<h2>' + esc(berikut.ibadah) + '</h2>' +
@@ -719,12 +742,89 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
         (berikut.ruang ? '<span class="tagi">' + ikon('lokasi') + esc(berikut.ruang) + '</span>' : '') +
         (berikut.tim ? '<span class="tagi">' + ikon('tim') + esc(berikut.tim) + '</span>' : '') +
         '<button class="btn white sm" type="button" data-lihat="' + esc(berikut.id) + '">View volunteers</button></div></article>';
+    if (judul === 'Today you serve') html += kartuSopHariIni(roleSaya);
 
     html += kartuMilikku();
     html += kartuAyat();
     html += '<div id="isiJadwal"></div>';
     el.innerHTML = html;
     renderIsiJadwal();
+  }
+
+  // Di hari pelayanan: ringkasan langkah SOP posisi dia
+  function kartuSopHariIni(role) {
+    const langkah = langkahSOP(role);
+    if (!langkah.length) return '';
+    return '<section class="hariini"><div class="hariini-head"><h3>Your SOP today: ' + esc(NAMA_ROLE[role] || role) + '</h3>' +
+      '<button type="button" class="btn sm" data-ke-sop="' + esc(role) + '" data-langkah="0">Open SOP</button></div><ol>' +
+      langkah.map(function (s, n) {
+        return '<li><button type="button" data-ke-sop="' + esc(role) + '" data-langkah="' + n + '"><span class="no">' + (n + 1) + '</span>' + esc(s.judul) + '</button></li>';
+      }).join('') + '</ol></section>';
+  }
+
+  // ---------- Kalender (Google Calendar & file .ics) ----------
+  function jamMulai(ib) {
+    const m = String(ib.waktu || '').match(/(\d{1,2})[.:](\d{2})/);
+    if (!m) return null;
+    return { jam: Number(m[1]), menit: Number(m[2]) };
+  }
+  function posisiDi(ib) {
+    return ib.petugas.filter(function (p) { return saya && p.nama === saya.nama; })
+      .map(function (p) { return NAMA_ROLE[p.role] || p.role; }).join(', ');
+  }
+  // Waktu Jakarta (UTC+7) -> teks UTC untuk kalender, misal 20261206T060000Z
+  function waktuUtc(tanggal, jam, menit, tambahJam) {
+    const t = tanggal.split('-').map(Number);
+    const d = new Date(Date.UTC(t[0], t[1] - 1, t[2], jam - 7 + (tambahJam || 0), menit));
+    return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  }
+  function infoKalender(ib) {
+    const posisi = posisiDi(ib);
+    return {
+      judul: 'Serve: ' + (posisi || 'Service Ministry') + ' (' + ib.ibadah + ')',
+      lokasi: [ib.ruang, 'GMS Karawaci'].filter(Boolean).join(', '),
+      ket: 'Service Ministry Karawaci\nPosition: ' + posisi + '\nService: ' + ib.ibadah + ' ' + ib.waktu + '\nSOP: ' + location.origin + location.pathname
+    };
+  }
+  function linkGoogleKalender(ib) {
+    const j = jamMulai(ib);
+    const info = infoKalender(ib);
+    const tgl = ib.tanggal.replace(/-/g, '');
+    const waktu = j ? waktuUtc(ib.tanggal, j.jam, j.menit, 0) + '/' + waktuUtc(ib.tanggal, j.jam, j.menit, 2) : tgl + '/' + tgl;
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(info.judul) +
+      '&dates=' + waktu + '&details=' + encodeURIComponent(info.ket) + '&location=' + encodeURIComponent(info.lokasi);
+  }
+  function teksIcs(daftar) {
+    const baris = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//SM Karawaci//Schedule//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+    const sekarang = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const bersih = function (t) { return String(t).replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n'); };
+    daftar.forEach(function (ib) {
+      const j = jamMulai(ib);
+      const info = infoKalender(ib);
+      baris.push('BEGIN:VEVENT', 'UID:' + ib.id.replace(/[^\w]/g, '') + '@smkarawaci', 'DTSTAMP:' + sekarang);
+      if (j) {
+        baris.push('DTSTART:' + waktuUtc(ib.tanggal, j.jam, j.menit, 0), 'DTEND:' + waktuUtc(ib.tanggal, j.jam, j.menit, 2));
+      } else {
+        baris.push('DTSTART;VALUE=DATE:' + ib.tanggal.replace(/-/g, ''));
+      }
+      baris.push('SUMMARY:' + bersih(info.judul), 'LOCATION:' + bersih(info.lokasi), 'DESCRIPTION:' + bersih(info.ket),
+        'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:Serving tomorrow', 'END:VALARM',
+        'BEGIN:VALARM', 'TRIGGER:-PT2H', 'ACTION:DISPLAY', 'DESCRIPTION:Serving soon', 'END:VALARM', 'END:VEVENT');
+    });
+    baris.push('END:VCALENDAR');
+    return baris.join('\r\n');
+  }
+  function unduhIcs() {
+    const daftar = data.ibadah.filter(function (ib) {
+      return ib.tanggal >= hariIni() && ib.petugas.some(function (p) { return saya && p.nama === saya.nama; });
+    });
+    if (!daftar.length) return;
+    const berkas = new Blob([teksIcs(daftar)], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(berkas);
+    a.download = 'service-ministry-schedule.ics';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
   }
 
   function kartuMilikku() {
@@ -735,6 +835,9 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     });
     const depan = saya.nama.split(' ')[0];
     let html = '<section class="milikku"><h3>Hi ' + esc(depan) + ', your services this month</h3>';
+    if (saya.jumlah > 0) {
+      html += '<p class="terimakasih">You have served <b>' + saya.jumlah + (saya.jumlah === 1 ? ' time' : ' times') + '</b> in ' + hariIni().substring(0, 4) + '. Thank you for serving! 🙏</p>';
+    }
     if (!punyaku.length) {
       // Tidak ada tugas bulan ini: tampilkan tugas berikutnya (bulan depan dst.)
       const berikutnya = data.ibadah.filter(function (ib) {
@@ -749,8 +852,11 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       const d = keTanggal(ib.tanggal);
       const posisi = ib.petugas.filter(function (p) { return p.nama === saya.nama; }).map(function (p) { return NAMA_ROLE[p.role] || p.role; }).join(', ');
       return '<li><button type="button" data-lihat="' + esc(ib.id) + '"><span class="tgl"><b>' + d.getDate() + '</b><small>' + HARI[d.getDay()].substring(0, 3) + '</small></span>' +
-        '<span class="ket"><b>' + esc(ib.ibadah) + ', ' + esc(ib.waktu) + '</b><small>' + esc(posisi) + '</small></span></button></li>';
-    }).join('') + '</ul></section>';
+        '<span class="ket"><b>' + esc(ib.ibadah) + ', ' + esc(ib.waktu) + '</b><small>' + esc(posisi) + '</small></span></button>' +
+        '<a class="kal" href="' + esc(linkGoogleKalender(ib)) + '" target="_blank" rel="noopener" aria-label="Add to Google Calendar" title="Add to Google Calendar">' + ikon('kalender') + '</a></li>';
+    }).join('') + '</ul>' +
+    '<div class="kalbaris"><button type="button" class="btn sm" id="unduhKalender">' + ikon('unduh') + 'Add all to calendar</button>' +
+    '<span>or tap <span class="mini">' + ikon('kalender') + '</span> to add one to Google Calendar</span></div></section>';
     return html;
   }
 
@@ -1217,6 +1323,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
 
     const pilih = e.target.closest('button[data-pilih-sop]');
     if (pilih) { sopRole = pilih.dataset.pilihSop; renderSOP(); return; }
+    if (e.target.closest('#unduhKalender')) { unduhIcs(); return; }
     const share = e.target.closest('button[data-share]');
     if (share) {
       const ib = data.ibadah.filter(function (x) { return x.id === share.dataset.share; })[0];
