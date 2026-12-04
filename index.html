@@ -693,7 +693,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     if (!data.ibadah.length) { el.innerHTML = '<div class="empty"><b>No upcoming services</b>Upload the latest schedule in Manage.</div>'; return; }
     const berikut = data.ibadah[0];
     const d = keTanggal(berikut.tanggal);
-    let html = '<article class="next">' +
+    let html = kartuMilikku() + '<article class="next">' +
       '<span class="pill"><span class="live"></span>Next service · ' + esc(sisaHari(berikut.tanggal)) + '</span>' +
       '<div class="next-row"><div class="dd"><span class="big">' + d.getDate() + '</span><div class="mo"><b>' + BULAN_PANJANG[d.getMonth()] + '</b><span>' + HARI[d.getDay()] + '</span></div></div>' +
       tumpukAvatar(namaPetugas(berikut), 5) + '</div>' +
@@ -703,7 +703,6 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
         (berikut.tim ? '<span class="tagi">' + ikon('tim') + esc(berikut.tim) + '</span>' : '') +
         '<button class="btn white sm" type="button" data-lihat="' + esc(berikut.id) + '">View volunteers</button></div></article>';
 
-    html += kartuMilikku();
     html += kartuAyat();
     html += '<div id="isiJadwal"></div>';
     el.innerHTML = html;
@@ -718,7 +717,16 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     });
     const depan = saya.nama.split(' ')[0];
     let html = '<section class="milikku"><h3>Hi ' + esc(depan) + ', your services this month</h3>';
-    if (!punyaku.length) return html + '<p>You have no services left this month.</p></section>';
+    if (!punyaku.length) {
+      // Tidak ada tugas bulan ini: tampilkan tugas berikutnya (bulan depan dst.)
+      const berikutnya = data.ibadah.filter(function (ib) {
+        return ib.petugas.some(function (p) { return p.nama === saya.nama; });
+      })[0];
+      if (!berikutnya) return html + '<p>You have no services scheduled yet.</p></section>';
+      const d2 = keTanggal(berikutnya.tanggal);
+      return html + '<p>No more services this month. Your next one:</p><ul style="margin-top:8px"><li><button type="button" data-lihat="' + esc(berikutnya.id) + '"><span class="tgl"><b>' + d2.getDate() + '</b><small>' + BULAN[d2.getMonth()] + '</small></span>' +
+        '<span class="ket"><b>' + esc(berikutnya.ibadah) + ', ' + esc(berikutnya.waktu) + '</b><small>' + HARI[d2.getDay()] + '</small></span></button></li></ul></section>';
+    }
     html += '<ul>' + punyaku.map(function (ib) {
       const d = keTanggal(ib.tanggal);
       const posisi = ib.petugas.filter(function (p) { return p.nama === saya.nama; }).map(function (p) { return NAMA_ROLE[p.role] || p.role; }).join(', ');
@@ -1254,7 +1262,14 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     if (sudahTampil) return;
     sudahTampil = true;
     if (['sop', 'tools'].indexOf(tabTersimpan) !== -1) bukaTab(tabTersimpan);
-    const pertama = data.ibadah[0];
+    // Langsung arahkan ke jadwal pelayanan milik volunteer yang login
+    let pertama = data.ibadah[0];
+    if (saya && saya.nama) {
+      const punyaku = data.ibadah.filter(function (ib) {
+        return ib.petugas.some(function (p) { return p.nama === saya.nama; });
+      })[0];
+      if (punyaku) { pertama = punyaku; tanggalDipilih = punyaku.tanggal; }
+    }
     if (pertama) { kartuTerbuka[pertama.id] = true; renderIsiJadwal(); }
   }
 
@@ -1299,6 +1314,8 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   });
 
   function berhasilMasuk(hasil) {
+        sudahTampil = false;
+        tabTersimpan = 'jadwal';
         saya = { nama: hasil.nama };
         try {
           localStorage.setItem('sm_token', hasil.token);
