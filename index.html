@@ -459,7 +459,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     <p class="ket">Sign in with your name and the team password.</p>
     <form id="formLogin" autocomplete="on">
       <label for="isiUsername">Your name</label>
-      <input class="isian" id="isiUsername" name="username" autocomplete="username" spellcheck="false" placeholder="Full name, e.g. Sarah Florentia" required>
+      <input class="isian" id="isiUsername" name="username" autocomplete="username" spellcheck="false" placeholder="Your full name, or SM Karawaci" required>
       <label for="isiPassword">Password</label>
       <input class="isian" id="isiPassword" name="password" type="password" autocomplete="current-password" required>
       <button class="btn besar" type="submit" id="tombolLogin">Sign in</button>
@@ -1299,6 +1299,12 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       tombol.innerHTML = avatar(saya.nama) + '<span>Hi, ' + esc(saya.nama.split(' ')[0]) + '</span>';
       tombol.setAttribute('aria-label', 'Account');
       document.getElementById('akunJudul').textContent = 'Signed in as ' + saya.nama;
+    } else {
+      // Login umum (SM Karawaci): cukup tombol Sign out
+      tombol.classList.add('keluarbtn');
+      tombol.innerHTML = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg><span class="teks">Sign out</span>';
+      tombol.setAttribute('aria-label', 'Sign out');
+      document.getElementById('akunJudul').textContent = 'Sign out?';
     }
   }
   function keluar(pesan) {
