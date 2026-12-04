@@ -94,6 +94,8 @@ main.wrap{padding-top:24px;padding-bottom:80px}
 .next .mo span{color:rgba(255,255,255,.75);font-size:14px}
 .next h2{font-size:clamp(24px,4vw,32px);line-height:1.05;margin-top:16px;letter-spacing:-.02em;position:relative;z-index:1}
 .next .info{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tagi.posisi{background:#fff;color:#3f4fd8;border-color:#fff}
+.tagi.posisi .ico{color:#5b6ff2}
 .tagi{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.16);border:0;border-radius:999px;padding:6px 11px;font-size:14px;white-space:nowrap}
 .tagi b{font-variant-numeric:tabular-nums}
 .stack{display:flex;align-items:center}
@@ -691,18 +693,34 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   function renderJadwal() {
     const el = document.getElementById('tab-jadwal');
     if (!data.ibadah.length) { el.innerHTML = '<div class="empty"><b>No upcoming services</b>Upload the latest schedule in Manage.</div>'; return; }
-    const berikut = data.ibadah[0];
+    // Kalau volunteer login dan punya jadwal, tampilkan jadwal terdekat MILIK DIA
+    let berikut = data.ibadah[0];
+    let judul = 'Next service';
+    let posisiSaya = '';
+    if (saya && saya.nama) {
+      const punyaku = data.ibadah.filter(function (ib) {
+        return ib.petugas.some(function (p) { return p.nama === saya.nama; });
+      })[0];
+      if (punyaku) {
+        berikut = punyaku;
+        judul = 'Your next service';
+        posisiSaya = punyaku.petugas.filter(function (p) { return p.nama === saya.nama; })
+          .map(function (p) { return NAMA_ROLE[p.role] || p.role; }).join(', ');
+      }
+    }
     const d = keTanggal(berikut.tanggal);
-    let html = kartuMilikku() + '<article class="next">' +
-      '<span class="pill"><span class="live"></span>Next service · ' + esc(sisaHari(berikut.tanggal)) + '</span>' +
+    let html = '<article class="next">' +
+      '<span class="pill"><span class="live"></span>' + judul + ' · ' + esc(sisaHari(berikut.tanggal)) + '</span>' +
       '<div class="next-row"><div class="dd"><span class="big">' + d.getDate() + '</span><div class="mo"><b>' + BULAN_PANJANG[d.getMonth()] + '</b><span>' + HARI[d.getDay()] + '</span></div></div>' +
       tumpukAvatar(namaPetugas(berikut), 5) + '</div>' +
       '<h2>' + esc(berikut.ibadah) + '</h2>' +
-      '<div class="info"><span class="tagi">' + ikon('jam') + '<b>' + esc(berikut.waktu) + '</b></span>' +
+      '<div class="info">' + (posisiSaya ? '<span class="tagi posisi">' + ikon('bintang') + '<b>' + esc(posisiSaya) + '</b></span>' : '') +
+        '<span class="tagi">' + ikon('jam') + '<b>' + esc(berikut.waktu) + '</b></span>' +
         (berikut.ruang ? '<span class="tagi">' + ikon('lokasi') + esc(berikut.ruang) + '</span>' : '') +
         (berikut.tim ? '<span class="tagi">' + ikon('tim') + esc(berikut.tim) + '</span>' : '') +
         '<button class="btn white sm" type="button" data-lihat="' + esc(berikut.id) + '">View volunteers</button></div></article>';
 
+    html += kartuMilikku();
     html += kartuAyat();
     html += '<div id="isiJadwal"></div>';
     el.innerHTML = html;
