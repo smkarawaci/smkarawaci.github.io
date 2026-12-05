@@ -288,6 +288,8 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 .gfotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
 .gfoto{display:block;padding:0;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--s3);aspect-ratio:4/3;cursor:zoom-in}
 .gfoto img{width:100%;height:100%;object-fit:cover;display:block}
+.gseragam{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}
+.gseragam .gfoto{aspect-ratio:160/438;background:#e3dcb8}
 
 /* Verse */
 .ayat{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:18px 20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(91,127,240,.16),rgba(139,108,246,.10) 60%,rgba(56,189,248,.05))}
@@ -1144,18 +1146,18 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     let html = '<section class="panelhero"><h2>General guide</h2><div class="sub">Uniform and equipment cleaning, for all volunteers</div></section>';
 
     html += '<section class="gbagian"><div class="gjudul"><h3>Standar seragam SPRO</h3><span class="penting">Important</span></div><div class="gdua">' +
-      '<article class="gkartu"><h4>Pria</h4>' + daftarNomor([
+      '<article class="gkartu gseragam">' + fotoPanduan('seragam-pria.jpg', 'Seragam pria') + '<div><h4>Pria</h4>' + daftarNomor([
         'Baju seragam S-Pro dimasukkan ke dalam celana dengan rapi.',
         'Ikat pinggang berwarna hitam.',
         'Celana panjang hitam (menutupi mata kaki dan bukan celana olahraga).',
         'Sepatu berwarna hitam seluruhnya.'
-      ]) + '</article>' +
-      '<article class="gkartu"><h4>Wanita</h4>' + daftarNomor([
+      ]) + '</div></article>' +
+      '<article class="gkartu gseragam">' + fotoPanduan('seragam-wanita.jpg', 'Seragam wanita') + '<div><h4>Wanita</h4>' + daftarNomor([
         'Baju seragam S-Pro dimasukkan ke dalam celana dengan rapi.',
         'Ikat pinggang berwarna hitam.',
         'Celana panjang hitam (menutupi mata kaki dan bukan kulot atau legging).',
         'Sepatu tanpa hak dan berwarna hitam seluruhnya.'
-      ]) + '</article></div></section>';
+      ]) + '</div></article></div></section>';
 
     html += '<section class="gbagian"><div class="gjudul"><h3>Prosedur pembersihan alat</h3></div>' +
       '<article class="gkartu"><h4>Microphone &amp; headset pembicara</h4>' +
