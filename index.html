@@ -271,6 +271,24 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 .hariini li button:hover{border-color:var(--blue-2)}
 .hariini .no{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:var(--grad)}
 
+/* Panduan umum */
+.gbagian{margin-bottom:18px}
+.gjudul{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.gjudul h3{font-size:18px}
+.penting{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#1b1400;background:#ffd84d}
+.gdua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.gkartu{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:10px}
+.gdua .gkartu{margin-bottom:0}
+.gkartu h4{font-size:16px;margin:0 0 10px}
+.gkartu p{margin:0 0 10px;color:#cdd5ea;font-size:15px;line-height:1.55}
+.gkartu p.gket{margin-top:10px;color:var(--muted);font-size:14px}
+.gnomor{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gnomor li{display:flex;gap:10px;align-items:flex-start;color:#cdd5ea;font-size:15px;line-height:1.5}
+.gnomor .no{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;background:var(--grad);margin-top:-1px}
+.gfotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:12px}
+.gfoto{display:block;padding:0;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--s3);aspect-ratio:4/3;cursor:zoom-in}
+.gfoto img{width:100%;height:100%;object-fit:cover;display:block}
+
 /* Verse */
 .ayat{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:18px 20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(91,127,240,.16),rgba(139,108,246,.10) 60%,rgba(56,189,248,.05))}
 .ayat .q{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(91,127,240,.16);color:var(--blue-2)}
@@ -1114,17 +1132,66 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     return hasil;
   }
 
+  // ---------- Panduan umum (General) ----------
+  const UMUM = '__umum';
+  function fotoPanduan(file, ket) {
+    return '<button type="button" class="gfoto" data-foto="img/' + file + '" data-ket="' + esc(ket) + '"><img loading="lazy" src="img/' + file + '" alt="' + esc(ket) + '"></button>';
+  }
+  function daftarNomor(isi) {
+    return '<ol class="gnomor">' + isi.map(function (t, i) { return '<li><span class="no">' + (i + 1) + '</span><span>' + t + '</span></li>'; }).join('') + '</ol>';
+  }
+  function panduanUmum() {
+    let html = '<section class="panelhero"><h2>General guide</h2><div class="sub">Uniform and equipment cleaning, for all volunteers</div></section>';
+
+    html += '<section class="gbagian"><div class="gjudul"><h3>Standar seragam SPRO</h3><span class="penting">Important</span></div><div class="gdua">' +
+      '<article class="gkartu"><h4>Pria</h4>' + daftarNomor([
+        'Baju seragam S-Pro dimasukkan ke dalam celana dengan rapi.',
+        'Ikat pinggang berwarna hitam.',
+        'Celana panjang hitam (menutupi mata kaki dan bukan celana olahraga).',
+        'Sepatu berwarna hitam seluruhnya.'
+      ]) + '</article>' +
+      '<article class="gkartu"><h4>Wanita</h4>' + daftarNomor([
+        'Baju seragam S-Pro dimasukkan ke dalam celana dengan rapi.',
+        'Ikat pinggang berwarna hitam.',
+        'Celana panjang hitam (menutupi mata kaki dan bukan kulot atau legging).',
+        'Sepatu tanpa hak dan berwarna hitam seluruhnya.'
+      ]) + '</article></div></section>';
+
+    html += '<section class="gbagian"><div class="gjudul"><h3>Prosedur pembersihan alat</h3></div>' +
+      '<article class="gkartu"><h4>Microphone &amp; headset pembicara</h4>' +
+        '<p>Microphone maupun headset pembicara harus disterilkan menggunakan <b>UV BOX</b> yang telah disediakan oleh tim soundman.</p>' +
+        '<div class="gfotos">' + fotoPanduan('uvbox-1.jpg', 'UV BOX') + fotoPanduan('uvbox-2.jpg', 'Microphone di dalam UV BOX') + fotoPanduan('uvbox-3.jpg', 'Headset di dalam UV BOX') + '</div></article>' +
+      '<article class="gkartu"><h4>Microphone</h4>' + daftarNomor([
+        'Semprotkan sanitizer pada gagang mic dengan jarak semprot ± 20 cm.',
+        'Keringkan area semprotan menggunakan tissue.'
+      ]) + '<div class="gfotos">' + fotoPanduan('mic-sanitizer.jpg', 'Sanitizer dan tissue') + fotoPanduan('mic-spray.jpg', 'Jarak semprot ± 20 cm') + '</div></article>' +
+      '<article class="gkartu"><h4>Alat-alat elektronik</h4>' + daftarNomor([
+        'Tuang cairan/gel sanitizer pada tissue/kain yang sudah disediakan.',
+        'Bersihkan peralatan elektronik yang akan digunakan menggunakan tissue/kain tersebut.'
+      ]) + '<p class="gket">Alat elektronik yang biasa digunakan: HT, perangkat komputer, alat-alat lighting, dll.</p>' +
+        '<div class="gfotos">' + fotoPanduan('elektronik-gel.jpg', 'Sanitizer pada tissue') + fotoPanduan('elektronik-lap.jpg', 'Membersihkan alat elektronik') + '</div></article>' +
+      '</section>';
+    return html;
+  }
+
   function renderSOP() {
     const el = document.getElementById('tab-sop');
-    const roles = roleDenganSOP();
-    if (!roles.length) { el.innerHTML = '<div class="empty"><b>No SOP yet</b></div>'; return; }
+    // Kotak pertama "General" berisi panduan umum untuk semua volunteer
+    const roles = [UMUM].concat(roleDenganSOP());
     if (roles.indexOf(sopRole) === -1) sopRole = roles[0];
 
     let html = '<div class="slider"><button type="button" class="sl-btn kiri" data-slide="-1" aria-label="Scroll left">' + ikon('kiri') + '</button><div class="tiles">' + roles.map(function (r) {
+      const umum = r === UMUM;
       return '<button type="button" class="tile' + (r === sopRole ? ' aktif' : '') + '" data-pilih-sop="' + esc(r) + '">' +
-        '<b>' + esc(NAMA_ROLE[r] || r) + '</b>' +
-        '<span class="small">' + langkahSOP(r).length + ' steps</span></button>';
+        '<b>' + (umum ? 'General' : esc(NAMA_ROLE[r] || r)) + '</b>' +
+        '<span class="small">' + (umum ? 'For all volunteers' : langkahSOP(r).length + ' steps') + '</span></button>';
     }).join('') + '</div><button type="button" class="sl-btn kanan" data-slide="1" aria-label="Scroll right">' + ikon('kanan') + '</button></div>';
+
+    if (sopRole === UMUM) {
+      el.innerHTML = html + panduanUmum();
+      siapkanSlider(el);
+      return;
+    }
 
     const langkah = langkahSOP(sopRole);
     const namaPosisi = NAMA_ROLE[sopRole] || sopRole;
