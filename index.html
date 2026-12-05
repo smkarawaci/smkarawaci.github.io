@@ -262,8 +262,6 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 .kalbaris{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
 .kalbaris > span{font-size:13px;color:var(--muted)}
 .kalbaris .mini .ico{width:14px;height:14px;vertical-align:-2px}
-.milikku p.terimakasih{margin:-2px 0 12px;font-size:14px;color:#cdd5ea}
-.terimakasih b{color:#fff}
 .hariini{margin:-8px 0 22px;padding:16px 18px;border-radius:24px;border:1px solid rgba(139,108,246,.4);background:linear-gradient(135deg,rgba(91,127,240,.18),rgba(139,108,246,.12))}
 .hariini-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .hariini-head .btn{white-space:nowrap;flex:none}
@@ -838,9 +836,6 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     });
     const depan = saya.nama.split(' ')[0];
     let html = '<section class="milikku"><h3>Hi ' + esc(depan) + ', your services this month</h3>';
-    if (saya.jumlah > 0) {
-      html += '<p class="terimakasih">You have served <b>' + saya.jumlah + (saya.jumlah === 1 ? ' time' : ' times') + '</b> in ' + hariIni().substring(0, 4) + '. Thank you for serving! 🙏</p>';
-    }
     if (!punyaku.length) {
       // Tidak ada tugas bulan ini: tampilkan tugas berikutnya (bulan depan dst.)
       const berikutnya = data.ibadah.filter(function (ib) {
