@@ -715,6 +715,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     if (!data.ibadah.length) { el.innerHTML = '<div class="empty"><b>No upcoming services</b>Upload the latest schedule in Manage.</div>'; return; }
     // Kalau volunteer login dan punya jadwal, tampilkan jadwal terdekat MILIK DIA
     let berikut = data.ibadah[0];
+    let tampilkanKartu = true;
     let judul = 'Next service';
     let posisiSaya = '';
     let roleSaya = '';
@@ -722,6 +723,8 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       const punyaku = data.ibadah.filter(function (ib) {
         return ib.petugas.some(function (p) { return p.nama === saya.nama; });
       })[0];
+      // Kartu besar hanya muncul kalau dia punya jadwal di bulan ini
+      tampilkanKartu = !!punyaku && punyaku.tanggal.substring(0, 7) === hariIni().substring(0, 7);
       if (punyaku) {
         berikut = punyaku;
         judul = 'Your next service';
@@ -732,7 +735,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       }
     }
     const d = keTanggal(berikut.tanggal);
-    let html = '<article class="next">' +
+    let html = !tampilkanKartu ? '' : '<article class="next">' +
       '<span class="pill"><span class="live"></span>' + judul + (judul === 'Today you serve' ? '' : ' · ' + esc(sisaHari(berikut.tanggal))) + '</span>' +
       '<div class="next-row"><div class="dd"><span class="big">' + d.getDate() + '</span><div class="mo"><b>' + BULAN_PANJANG[d.getMonth()] + '</b><span>' + HARI[d.getDay()] + '</span></div></div>' +
       tumpukAvatar(namaPetugas(berikut), 5) + '</div>' +
@@ -742,7 +745,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
         (berikut.ruang ? '<span class="tagi">' + ikon('lokasi') + esc(berikut.ruang) + '</span>' : '') +
         (berikut.tim ? '<span class="tagi">' + ikon('tim') + esc(berikut.tim) + '</span>' : '') +
         '<button class="btn white sm" type="button" data-lihat="' + esc(berikut.id) + '">View volunteers</button></div></article>';
-    if (judul === 'Today you serve') html += kartuSopHariIni(roleSaya);
+    if (tampilkanKartu && judul === 'Today you serve') html += kartuSopHariIni(roleSaya);
 
     html += kartuMilikku();
     html += kartuAyat();
@@ -956,7 +959,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
         '<span><h4>' + esc(ib.ibadah) + '</h4><div class="sub">' + esc([ib.ruang, ib.tim].filter(Boolean).join(' · ')) + '</div>' + tumpukAvatar(namaPetugas(ib), 4) + '</span>' +
         '<span class="chev">' + ikon('bawah') + '</span></button>' +
       '<div class="fold"><div><div class="roster">' + isi + '</div>' +
-      '<div class="svc-act"><button type="button" class="btn sm wa" data-share="' + esc(ib.id) + '">' + ikon('share') + 'Share to WhatsApp</button></div></div></div></article>';
+      (saya && saya.share ? '<div class="svc-act"><button type="button" class="btn sm wa" data-share="' + esc(ib.id) + '">' + ikon('share') + 'Share to WhatsApp</button></div>' : '') + '</div></div></article>';
   }
 
   // Teks jadwal untuk dikirim ke WhatsApp
@@ -1441,7 +1444,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   function berhasilMasuk(hasil) {
         sudahTampil = false;
         tabTersimpan = 'jadwal';
-        saya = { nama: hasil.nama };
+        saya = { nama: hasil.nama, share: !!hasil.share };
         try {
           localStorage.setItem('sm_token', hasil.token);
           localStorage.setItem('sm_saya', JSON.stringify(saya));
