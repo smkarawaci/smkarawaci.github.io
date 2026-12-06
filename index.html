@@ -291,6 +291,19 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 .gseragam{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start}
 .gseragam .gfoto{aspect-ratio:160/438;background:#e3dcb8}
 
+/* Popup hari pelayanan */
+.popup{position:fixed;inset:0;z-index:70;background:rgba(5,8,16,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px}
+.popup[hidden]{display:none}
+.popupbox{width:100%;max-width:360px;text-align:center;padding:28px 24px 22px;border-radius:28px;color:#fff;
+  background:radial-gradient(60% 80% at 100% 0%,rgba(255,255,255,.22),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(56,189,248,.35),transparent 60%),var(--grad);
+  box-shadow:0 30px 70px -20px rgba(124,108,246,.8);animation:munculPopup .35s ease both}
+@keyframes munculPopup{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.popupikon{font-size:44px;line-height:1;margin-bottom:10px}
+.popupbox h3{font-size:24px;letter-spacing:-.01em;margin-bottom:8px}
+.popupbox p{margin:0 0 6px;font-size:16px;color:rgba(255,255,255,.9)}
+.popupbox p.ingat{margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.15)}
+.popupbox .btn.besar{width:100%;margin-top:16px;background:#fff;color:#3f4fd8}
+
 /* Verse */
 .ayat{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;padding:18px 20px;border-radius:24px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(91,127,240,.16),rgba(139,108,246,.10) 60%,rgba(56,189,248,.05))}
 .ayat .q{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(91,127,240,.16);color:var(--blue-2)}
@@ -506,6 +519,15 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     <p class="bantu">Name not found or forgot the password? Ask the Service Ministry coordinator.</p>
   </div>
 </section>
+<div class="popup" id="popupHariIni" hidden role="dialog" aria-modal="true" aria-labelledby="popupJudul">
+  <div class="popupbox">
+    <div class="popupikon">🙌</div>
+    <h3 id="popupJudul"></h3>
+    <p>Thank you for serving today.</p>
+    <p class="ingat">Don't forget to <b>volunteer check in</b>.</p>
+    <button type="button" class="btn besar" id="tutupPopup">Got it</button>
+  </div>
+</div>
 <div class="akunpanel" id="akunPanel" hidden>
   <div class="box">
     <h3 id="akunJudul">Sign out?</h3>
@@ -1431,6 +1453,21 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   function kirim(isi) {
     return fetch(URL_API, { method: 'POST', body: JSON.stringify(isi) }).then(function (res) { return res.json(); });
   }
+  // Pop up di hari pelayanan: sekali per hari per HP
+  function cekPopupHariIni() {
+    if (!saya || !saya.nama) return;
+    const tugasHariIni = data.ibadah.some(function (ib) {
+      return ib.tanggal === hariIni() && ib.petugas.some(function (p) { return p.nama === saya.nama; });
+    });
+    if (!tugasHariIni) return;
+    const kunci = 'sm_popup_' + hariIni() + '_' + saya.nama;
+    try { if (localStorage.getItem(kunci)) return; localStorage.setItem(kunci, '1'); } catch (e) {}
+    document.getElementById('popupJudul').textContent = 'Hi, ' + saya.nama.split(' ')[0] + '!';
+    document.getElementById('popupHariIni').hidden = false;
+  }
+  document.getElementById('tutupPopup').addEventListener('click', function () { document.getElementById('popupHariIni').hidden = true; });
+  document.getElementById('popupHariIni').addEventListener('click', function (e) { if (e.target.id === 'popupHariIni') e.currentTarget.hidden = true; });
+
   let sudahTampil = false;
   function pakaiData(hasil) {
     jadwalDasar = hasil.jadwal;
@@ -1439,6 +1476,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     aliasDasar = hasil.alias || {};
     ayatDasar = hasil.ayat || [];
     renderSemua();
+    cekPopupHariIni();
     if (sudahTampil) return;
     sudahTampil = true;
     if (['sop', 'tools'].indexOf(tabTersimpan) !== -1) bukaTab(tabTersimpan);
