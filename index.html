@@ -1132,6 +1132,17 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     const daftar = String(s.role).split(',').map(function (r) { return r.trim(); });
     return daftar.indexOf(role) !== -1 || daftar.indexOf('Semua') !== -1;
   }
+  // Langkah yang hanya untuk satu posisi, padahal posisi itu berbagi langkah lain
+  // dengan posisi lain (contoh: Stage Kanan & Kiri) -> diberi label "Only ..."
+  function langkahKhusus(s) {
+    const daftar = String(s.role).split(',').map(function (r) { return r.trim(); }).filter(Boolean);
+    if (daftar.length !== 1 || daftar[0] === 'Semua') return false;
+    return data.sop.some(function (lain) {
+      const r = String(lain.role).split(',').map(function (x) { return x.trim(); });
+      return r.length > 1 && r.indexOf(daftar[0]) !== -1;
+    });
+  }
+
   function langkahSOP(role) {
     return data.sop.filter(function (s) { return cocokRole(s, role); })
       .sort(function (a, b) { return a.kategori === b.kategori ? a.urutan - b.urutan : 0; });
@@ -1223,7 +1234,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     html += '<section class="panelhero"><h2>' + esc(namaPosisi) + '</h2><div class="sub">' + langkah.length + ' steps, in service order</div></section>';
 
     html += '<ol class="steps2">' + langkah.map(function (s, n) {
-      const khusus = String(s.role).split(',').length === 1 && s.kategori.indexOf('&') !== -1;
+      const khusus = langkahKhusus(s);
       const link = linkAman(s.link);
       return '<li class="step2" id="langkah-' + n + '" style="animation-delay:' + Math.min(n * 40, 400) + 'ms"><span class="nomor">' + (n + 1) + '</span>' +
         '<div class="kartu"><h4>' + esc(s.judul) + (khusus ? '<span class="khusus">Only ' + esc(namaPosisi) + '</span>' : '') + '</h4>' +
