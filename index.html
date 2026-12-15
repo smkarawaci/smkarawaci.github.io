@@ -253,6 +253,10 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 .milikku p{margin:0;color:var(--muted);font-size:14px}
 .rp.saya{border-color:rgba(139,108,246,.6);background:linear-gradient(135deg,rgba(91,127,240,.18),rgba(139,108,246,.14))}
 
+/* Fase SOP */
+.steps2 li.fase{list-style:none;margin:10px 0 0;padding:0 0 0 56px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--blue-2)}
+.steps2 li.fase:first-child{margin-top:0}
+
 /* Personal extras */
 .milikku li{display:flex;gap:8px;align-items:stretch}
 .milikku li > button{flex:1;min-width:0}
@@ -801,7 +805,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     return '<section class="hariini"><div class="hariini-head"><h3>Your SOP today: ' + esc(NAMA_ROLE[role] || role) + '</h3>' +
       '<button type="button" class="btn sm" data-ke-sop="' + esc(role) + '" data-langkah="0">Open SOP</button></div><ol>' +
       langkah.map(function (s, n) {
-        return '<li><button type="button" data-ke-sop="' + esc(role) + '" data-langkah="' + n + '"><span class="no">' + (n + 1) + '</span>' + esc(s.judul) + '</button></li>';
+        return '<li><button type="button" data-ke-sop="' + esc(role) + '" data-langkah="' + n + '"><span class="no">' + (n + 1) + '</span>' + esc(pisahFase(s.judul).judul) + '</button></li>';
       }).join('') + '</ol></section>';
   }
 
@@ -1132,6 +1136,13 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
     const daftar = String(s.role).split(',').map(function (r) { return r.trim(); });
     return daftar.indexOf(role) !== -1 || daftar.indexOf('Semua') !== -1;
   }
+  // "Preparation – Baterai mic" -> fase "Preparation", judul "Baterai mic"
+  function pisahFase(judul) {
+    const cocok = String(judul).match(/^(.+?)\s+[–—-]\s+(.+)$/);
+    if (!cocok) return { fase: '', judul: judul };
+    return { fase: cocok[1].trim(), judul: cocok[2].trim() };
+  }
+
   // Langkah yang hanya untuk satu posisi, padahal posisi itu berbagi langkah lain
   // dengan posisi lain (contoh: Stage Kanan & Kiri) -> diberi label "Only ..."
   function langkahKhusus(s) {
@@ -1233,11 +1244,17 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
 
     html += '<section class="panelhero"><h2>' + esc(namaPosisi) + '</h2><div class="sub">' + langkah.length + ' steps, in service order</div></section>';
 
+    let faseSebelum = '';
     html += '<ol class="steps2">' + langkah.map(function (s, n) {
       const khusus = langkahKhusus(s);
       const link = linkAman(s.link);
-      return '<li class="step2" id="langkah-' + n + '" style="animation-delay:' + Math.min(n * 40, 400) + 'ms"><span class="nomor">' + (n + 1) + '</span>' +
-        '<div class="kartu"><h4>' + esc(s.judul) + (khusus ? '<span class="khusus">Only ' + esc(namaPosisi) + '</span>' : '') + '</h4>' +
+      const bagian = pisahFase(s.judul);
+      // Judul fase (misal "Preparation") muncul sekali di atas langkah-langkahnya
+      let judulFase = '';
+      if (bagian.fase && bagian.fase !== faseSebelum) judulFase = '<li class="fase">' + esc(bagian.fase) + '</li>';
+      faseSebelum = bagian.fase;
+      return judulFase + '<li class="step2" id="langkah-' + n + '" style="animation-delay:' + Math.min(n * 40, 400) + 'ms"><span class="nomor">' + (n + 1) + '</span>' +
+        '<div class="kartu"><h4>' + esc(bagian.judul) + (khusus ? '<span class="khusus">Only ' + esc(namaPosisi) + '</span>' : '') + '</h4>' +
         '<div class="isi">' + rapikanIsi(s.isi) + '</div>' +
         (link ? '<a class="lampiran" href="' + esc(link) + '" target="_blank" rel="noopener">' + ikon('buku') + 'Open attachment</a>' : '') + '</div></li>';
     }).join('') + '</ol>';
