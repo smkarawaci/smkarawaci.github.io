@@ -253,6 +253,13 @@ body.kunci .bar,body.kunci .tabs,body.kunci main,body.kunci .appbar,body.kunci f
 .milikku p{margin:0;color:var(--muted);font-size:14px}
 .rp.saya{border-color:rgba(139,108,246,.6);background:linear-gradient(135deg,rgba(91,127,240,.18),rgba(139,108,246,.14))}
 
+/* Coming soon */
+.segera{text-align:center;padding:56px 24px;border-radius:28px;border:1px dashed var(--line2);background:linear-gradient(135deg,rgba(91,127,240,.10),rgba(139,108,246,.08))}
+.segera-ikon{width:64px;height:64px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;color:#fff;background:var(--grad);box-shadow:0 14px 30px -14px var(--glow)}
+.segera-ikon .ico{width:30px;height:30px}
+.segera h2{font-size:26px;letter-spacing:-.01em}
+.segera p{margin:8px 0 0;color:var(--muted);font-size:15px}
+
 /* Fase SOP */
 .steps2 li.fase{list-style:none;margin:10px 0 0;padding:0 0 0 56px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--blue-2)}
 .steps2 li.fase:first-child{margin-top:0}
@@ -551,7 +558,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   </div>
   <div class="wrap" style="margin-top:16px">
     <div class="search" style="margin:0"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="cari" type="search" placeholder="Search volunteers, SOP, tools" autocomplete="off" aria-label="Search volunteers, SOP, tools">
+      <input id="cari" type="search" placeholder="Search volunteers, SOP" autocomplete="off" aria-label="Search volunteers, SOP, tools">
       <button class="clear" type="button" id="hapusCari" aria-label="Clear" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" style="position:static;transform:none;color:inherit"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
   </div>
@@ -1057,7 +1064,7 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
       });
     });
     const tools = [];
-    data.tools.forEach(function (g, gi) {
+    if (!TOOLS_SEGERA) data.tools.forEach(function (g, gi) {
       g.items.forEach(function (it, ii) {
         if ((it.nama + ' ' + (it.catatan || '') + ' ' + g.grup).toLowerCase().indexOf(k) !== -1) tools.push({ g: g, gi: gi, it: it, ii: ii });
       });
@@ -1263,8 +1270,16 @@ code{background:var(--s3);padding:1px 6px;border-radius:6px;font-size:14px}
   }
 
   // ===================== TAB: TOOLS (draft) =====================
+  // Ubah ke false kalau halaman Tools sudah siap dibuka
+  const TOOLS_SEGERA = true;
+
   function renderTools() {
     const el = document.getElementById('tab-tools');
+    if (TOOLS_SEGERA) {
+      el.innerHTML = '<section class="segera"><span class="segera-ikon">' + ikon('kotak') + '</span><h2>Coming soon</h2>' +
+        '<p>The Tools guide is being prepared. Check back later.</p></section>';
+      return;
+    }
     if (!data.tools.length) { el.innerHTML = '<div class="empty"><b>No tools list yet</b></div>'; return; }
     let html = '<div class="draft">' + ikon('kotak') + '<span><b>Draft.</b> Storage locations for Karawaci (Cinepolis) are still to be filled in.</span></div>';
     html += '<div class="picbox"><span class="bi">' + ikon('orang') + '</span><div><h3>PIC Tools</h3>' +
